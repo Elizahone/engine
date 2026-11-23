@@ -1,0 +1,34 @@
+# Build output
+/build/
+/out/
+/cmake-build-*/
+CMakeUserPresets.json
+
+# IDE
+/.cache/
+/.idea/
+/.vscode/
+*.user
+*.suo
+compile_commands.json
+.ccls-cache/
+.clangd/
+.cache/
+
+# Nix
+result
+result-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
