@@ -4,8 +4,10 @@
 #include "Hazel/core/logger.hpp"
 #include "Hazel/events/application_event.hpp"
 #include "Hazel/events/event.hpp"
-#include "Hazel/core/input.hpp"
 #include "Hazel/Hazel.hpp"
+#include "Hazel/renderer/gl_buffers.hpp"
+#include "Hazel/renderer/shader.hpp"
+#include "Hazel/renderer/renderer.hpp"
 #include <memory>
 
 namespace hazel {
@@ -34,10 +36,35 @@ namespace hazel {
 
 
     void Application::run() {
+
+        float position[] = {
+             0.5, 0.5, 0.0,
+            -0.5, 0.5, 0.0,
+             0.0, -0.5, 0.0,
+        };
+        uint32_t indices[] = { 0, 1, 2 };
+
+        Shader shader("./minimal.vert", "./minimal.frag");
+        auto vao = std::make_shared<VertexArray>();
+        auto vbo = std::make_shared<VertexBuffer>(position, sizeof(position));
+        vbo->setLayout({
+            { ShaderDataType::Float3, "position" },
+        });
+        vao->addVertexBuffer(vbo);
+        auto ibo = std::make_shared<IndexBuffer>(indices, 3);
+        vao->setIndexBuffer(ibo);
+
         while (m_running) {
-            glClearColor(1.0, 1.0, 0.0, 1.0);
-            glClear(GL_COLOR_BUFFER_BIT);
-            glViewport(0, 0, this->getWindow().getWidth(), this->getWindow().getHeight());
+            Renderer::setClearColor({ 0.1, 0.1, 0.1, 1.0 });
+            Renderer::clear();
+
+            shader.use();
+            Renderer::beginScene();
+            Renderer::submit(vao);
+
+            Renderer::endScene();
+
+
             m_imgui_layer->onUpdate();
 
             for (Layer* layer: m_layer_stack) {

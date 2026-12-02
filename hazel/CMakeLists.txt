@@ -3,6 +3,7 @@ file(GLOB_RECURSE SRCS src/*.cpp)
 include(cmake/spdlog.cmake)
 include(cmake/glfw.cmake)
 include(cmake/imgui.cmake)
+include(cmake/glm.cmake)
 
 # ---------GLAD--------------
 # target_precompile_headers 是按 target
@@ -36,6 +37,7 @@ find_package(OpenGL REQUIRED)
 target_link_libraries(Hazel
     PUBLIC
     spdlog::spdlog
+    glm::glm
     PRIVATE
     glfw
     OpenGL::GL
