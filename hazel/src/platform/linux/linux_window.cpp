@@ -6,6 +6,7 @@
 #include "Hazel/events/application_event.hpp"
 #include "Hazel/events/key_event.hpp"
 #include "Hazel/events/mouse_event.hpp"
+#include <glad/glad.h>
 
 namespace hazel {
     static bool s_GLFWInitialized = false;
@@ -101,6 +102,10 @@ namespace hazel {
             data_ptr->callback(event);
         });
 
+        // glfwSetFramebufferSizeCallback(m_window, [](GLFWwindow* window, int width, int height)->void{
+        //     glViewport(0, 0, width, height);
+        // });
+
         glfwSetKeyCallback(m_window, [](GLFWwindow* window, int key, int scancode, int action, int mods)->void {
             WindowData* data_ptr = static_cast<WindowData*>( glfwGetWindowUserPointer(window) );
             switch (action) {
@@ -151,6 +156,18 @@ namespace hazel {
         });
 
         glfwSetErrorCallback(GLFWErrorCallback);
+    }
+
+
+    unsigned int UXWindow::getFramebufferWidth() const {
+        int width;
+        glfwGetFramebufferSize(m_window, &width, nullptr);
+        return width;
+    }
+    unsigned int UXWindow::getFramebufferHeight() const {
+        int height;
+        glfwGetFramebufferSize(m_window, nullptr, &height);
+        return height;
     }
 
     void UXWindow::destroy() {

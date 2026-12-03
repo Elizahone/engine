@@ -22,6 +22,9 @@ namespace hazel {
         static void drawIndexed(std::shared_ptr<VertexArray>& vao) {
             s_Impl->drawIndexedImpl(vao);
         }
+        static void setViewport(int x, int y, int width, int height) {
+            s_Impl->setViewportImpl(x, y, width, height);
+        }
 
         inline static API getAPI() { return s_API; }
 
@@ -36,6 +39,7 @@ namespace hazel {
         virtual void setClearColorImpl(const glm::vec4& color) = 0;
         virtual void drawIndexedImpl(std::shared_ptr<VertexArray>& vao) = 0;
         virtual void submitImpl(std::shared_ptr<VertexArray>& vao) = 0;
+        virtual void setViewportImpl(int x, int y, int width, int height) = 0;
     private:
         static API s_API;
         static std::unique_ptr<Renderer> s_Impl;

@@ -9,6 +9,7 @@
 #include "../events/event.hpp"
 #include "../layer/layer_stack.hpp"
 #include "../layer/imgui_layer.hpp"
+#include "../renderer/orthographic_camera.hpp"
 
 namespace hazel {
 
@@ -27,6 +28,7 @@ public:
 
 private:
     bool onWindowClose(WindowCloseEvent& event);
+    bool onWindowResize(WindowResizeEvent& event);
 private:
     std::unique_ptr<Window> m_window;
     ImGuiLayer* m_imgui_layer;
@@ -34,6 +36,8 @@ private:
     LayerStack m_layer_stack;
 
     static Application* s_instance;
+
+    OrthographicCamera camera;
 };
 
 Application* CreateApplication();

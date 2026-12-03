@@ -5,6 +5,7 @@
 #include <string>
 #include <sstream>
 #include <fstream>
+#include <string_view>
 
 
 class OpenGLShader
@@ -167,24 +168,24 @@ public:
     // void setUniform_Int  (const std::string& name,   int value) const;
     // void setUniform_Float(const std::string& name, float value) const;
 
-    void setUniform(const std::string& name, float value) const {
-        glUniform1f(glGetUniformLocation(this->ID, name.c_str()), value);
+    void setUniform(const std::string_view name, float value) const {
+        glUniform1f(glGetUniformLocation(this->ID, name.data()),value);
     }
     void setUniform(const std::string& name, int value) const {
-        glUniform1i(glGetUniformLocation(this->ID, name.c_str()), value);
+        glUniform1i(glGetUniformLocation(this->ID, name.data()), value);
     }
     void setUniform(const std::string& name, bool value) const {
-        glUniform1i(glGetUniformLocation(this->ID, name.c_str()), (int)value);
+        glUniform1i(glGetUniformLocation(this->ID, name.data()), (int)value);
     }
 
     void setMat4(const std::string& name, const float* mat4) const {
-        glUniformMatrix4fv(glGetUniformLocation(ID, name.c_str()), 1, GL_FALSE, mat4);
+        glUniformMatrix4fv(glGetUniformLocation(ID, name.data()), 1, GL_FALSE, mat4);
     }
 
     void setVec2(const std::string& name, const float* vec2) const {
-        glUniform2fv(glGetUniformLocation(this->ID, name.c_str()), 1, vec2);
+        glUniform2fv(glGetUniformLocation(this->ID, name.data()), 1, vec2);
     }
     void setVec3(const std::string& name, const float* vec3) const {
-        glUniform3fv(glGetUniformLocation(this->ID, name.c_str()), 1, vec3);
+        glUniform3fv(glGetUniformLocation(this->ID, name.data()), 1, vec3);
     }
 };

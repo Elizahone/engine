@@ -25,6 +25,10 @@ namespace hazel {
         virtual void submitImpl(std::shared_ptr<VertexArray>& vao) override {
             this->drawIndexed(vao);
         }
+
+        virtual void setViewportImpl(int x, int y, int width, int height) {
+            glViewport(x, y, width, height);
+        }
     };
 
     std::unique_ptr<Renderer> Renderer::s_Impl = std::make_unique<OpenGLRenderer>();

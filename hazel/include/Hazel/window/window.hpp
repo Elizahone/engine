@@ -25,6 +25,8 @@ namespace hazel {
         virtual void onUpdate() = 0;
         virtual unsigned int getWidth() const = 0;
         virtual unsigned int getHeight() const = 0;
+        virtual unsigned int getFramebufferWidth() const = 0;
+        virtual unsigned int getFramebufferHeight() const = 0;
 
         // 平台原生窗口句柄（例如 GLFWwindow*），用 void* 隐藏平台细节
         virtual void* getNativeWindow() const = 0;

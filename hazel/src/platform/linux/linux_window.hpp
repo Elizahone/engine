@@ -13,13 +13,15 @@ class UXWindow : public Window {
 public:
     UXWindow(const WindowProp& props);
     virtual ~UXWindow();
-    void onUpdate() override;
-    unsigned int getWidth() const override;
-    unsigned int getHeight() const override;
-    void* getNativeWindow() const override;
-    void setVSync(bool enabled) override;
-    void setEventCallback(const EventCallbackFn& callback) override;
-    bool isVSync() const override;
+    virtual void onUpdate() override;
+    virtual unsigned int getWidth() const override;
+    virtual unsigned int getHeight() const override;
+    virtual unsigned int getFramebufferWidth() const override;
+    virtual unsigned int getFramebufferHeight() const override;
+    virtual void* getNativeWindow() const override;
+    virtual void setVSync(bool enabled) override;
+    virtual void setEventCallback(const EventCallbackFn& callback) override;
+    virtual bool isVSync() const override;
 private:
     void init(const WindowProp& props);
     void destroy();
