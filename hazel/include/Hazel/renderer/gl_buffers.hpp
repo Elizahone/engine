@@ -6,11 +6,12 @@
 #include <assert.h>
 #include <string>
 #include <vector>
+#include "../core/core.hpp"
 
 namespace hazel {
 
 
-class IndexBuffer {
+class HZ_API IndexBuffer {
     public:
         IndexBuffer(uint32_t *indices, uint32_t count);
         ~IndexBuffer();
@@ -26,14 +27,14 @@ class IndexBuffer {
         uint32_t m_count;
 };
 
-enum class ShaderDataType {
+enum class HZ_API ShaderDataType {
     None = 0,
     Float, Float2, Float3, Float4,
     Mat3, Mat4,
     Int, Int2, Int3, Int4, Bool,
 };
 
-struct BufferElement {
+struct HZ_API BufferElement {
     std::string name;
     ShaderDataType type;
     uint32_t size;
@@ -49,7 +50,7 @@ struct BufferElement {
 
 };
 
-class BufferLayout {
+class HZ_API BufferLayout {
     public:
         BufferLayout() {}
         BufferLayout(const std::initializer_list<BufferElement>& elements);
@@ -70,7 +71,7 @@ class BufferLayout {
 };
 
 
-class VertexBuffer {
+class HZ_API VertexBuffer {
     public:
         VertexBuffer(float *vertices, uint32_t size);
         ~VertexBuffer();
@@ -86,25 +87,25 @@ class VertexBuffer {
         BufferLayout m_layout;
 };
 
-class VertexArray {
+class HZ_API VertexArray {
     public:
         VertexArray();
         ~VertexArray();
         void bind() const;
         void unbind() const;
 
-        void addVertexBuffer(const std::shared_ptr<VertexBuffer>& vertexBuffer);
+        void addVertexBuffer(const Ref<VertexBuffer>& vertexBuffer);
 
-        void setIndexBuffer(const std::shared_ptr<IndexBuffer>& indexBuffer);
+        void setIndexBuffer(const Ref<IndexBuffer>& indexBuffer);
 
-        const std::shared_ptr<IndexBuffer>& getIndexBuffer() const {
+        const Ref<IndexBuffer>& getIndexBuffer() const {
             return m_indexBuffer;
         }
 
     private:
         uint32_t m_ID;
-        std::vector<std::shared_ptr<VertexBuffer>> m_vertexBuffers;
-        std::shared_ptr<IndexBuffer> m_indexBuffer;
+        std::vector<Ref<VertexBuffer>> m_vertexBuffers;
+        Ref<IndexBuffer> m_indexBuffer;
         uint32_t m_location_index = 0;
 };
 

@@ -14,12 +14,12 @@ public:
     static void init();
 
     // 底层 spdlog logger 的不透明句柄。
-    static std::shared_ptr<spdlog::logger>& getCoreLogger();
-    static std::shared_ptr<spdlog::logger>& getClientLogger();
+    static Ref<spdlog::logger>& getCoreLogger();
+    static Ref<spdlog::logger>& getClientLogger();
 
 private:
-    static std::shared_ptr<spdlog::logger> s_coreLogger;
-    static std::shared_ptr<spdlog::logger> s_clientLogger;
+    static Ref<spdlog::logger> s_coreLogger;
+    static Ref<spdlog::logger> s_clientLogger;
 };
 
 }

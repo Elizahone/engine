@@ -14,7 +14,8 @@ public:
 
     virtual void onAttach() {}
     virtual void onDetach() {}
-    virtual void onUpdate() {}
+    virtual void onUpdate(float delta_time) {}
+    virtual void onImGuiRender() {}
     virtual void onEvent(Event& event) {}
 
     const std::string& getName() const { return m_debug_name; }

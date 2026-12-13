@@ -1,17 +1,18 @@
 #include "Hazel/core/logger.hpp"
+#include "Hazel/core/core.hpp"
 
 #include <spdlog/sinks/stdout_color_sinks.h>
 
 namespace hazel {
 
-    std::shared_ptr<spdlog::logger> Logger::s_coreLogger;
-    std::shared_ptr<spdlog::logger> Logger::s_clientLogger;
+    Ref<spdlog::logger> Logger::s_coreLogger;
+    Ref<spdlog::logger> Logger::s_clientLogger;
 
-    std::shared_ptr<spdlog::logger>& Logger::getCoreLogger() {
+    Ref<spdlog::logger>& Logger::getCoreLogger() {
         return s_coreLogger;
     }
 
-    std::shared_ptr<spdlog::logger>& Logger::getClientLogger() {
+    Ref<spdlog::logger>& Logger::getClientLogger() {
         return s_clientLogger;
     }
 

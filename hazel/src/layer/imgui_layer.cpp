@@ -22,6 +22,11 @@ void ImGuiLayer::onAttach() {
     ImGuiStyle& style = ImGui::GetStyle();
     ImGui::StyleColorsDark();
 
+    // ImGui 1.92+ 默认字体是延迟加载的，选位图还是矢量字体取决于加载时的
+    // DisplayFramebufferScale。Wayland/HiDPI 下这个值可能在头两帧后变化，
+    // 触发 "font selection heuristic parameters changed" 断言，所以显式指定。
+    io.Fonts->AddFontDefaultVector();
+
     auto* window = static_cast<GLFWwindow*> (
         Application::getInstance().getWindow().getNativeWindow()
     );
@@ -35,23 +40,17 @@ void ImGuiLayer::onDetach() {
     ImGui::DestroyContext();
 }
 
-void ImGuiLayer::onUpdate() {
-    Application& app = Application::getInstance();
+void ImGuiLayer::begin() {
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
+}
 
-    // --------------REBDER AREA------------
-
-
-    this->onImGuiRender();
-
-    // --------------REBDER AREA------------
-
+void ImGuiLayer::end() {
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
-    ImGuiIO io = ImGui::GetIO();
+    ImGuiIO& io = ImGui::GetIO();
     if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable) {
         GLFWwindow* backup_current_context = glfwGetCurrentContext();
         ImGui::UpdatePlatformWindows();

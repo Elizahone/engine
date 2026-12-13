@@ -38,11 +38,11 @@ target_link_libraries(Hazel
     PUBLIC
     spdlog::spdlog
     glm::glm
+    imgui
     PRIVATE
     glfw
     OpenGL::GL
     glad
-    imgui
 )
 
 target_precompile_headers(Hazel PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/hzpch.hpp)

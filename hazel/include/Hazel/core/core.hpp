@@ -1,5 +1,5 @@
-#ifndef HAZEL_INCLUDE_HAZEL_CORE_CORE_HPP
-#define HAZEL_INCLUDE_HAZEL_CORE_CORE_HPP
+#pragma once
+#include <memory>
 
 #ifdef _WIN32
     #ifdef HZ_BUILD_SHARED
@@ -12,4 +12,12 @@
 #endif
 
 
-#endif
+namespace hazel {
+
+    template<typename T>
+    using Ref = std::shared_ptr<T>;
+
+    template<typename T>
+    using Scope = std::unique_ptr<T>;
+
+}

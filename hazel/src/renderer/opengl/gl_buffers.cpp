@@ -122,7 +122,7 @@ namespace hazel {
     void VertexArray::bind() const { glBindVertexArray(m_ID); }
     void VertexArray::unbind() const { glBindVertexArray(0); }
 
-    void VertexArray::addVertexBuffer(const std::shared_ptr<VertexBuffer>& vertexBuffer) {
+    void VertexArray::addVertexBuffer(const Ref<VertexBuffer>& vertexBuffer) {
         glBindVertexArray(m_ID);
         vertexBuffer->bind();
         const auto& layout = vertexBuffer->getLayout();
@@ -140,7 +140,7 @@ namespace hazel {
         m_vertexBuffers.push_back(vertexBuffer);
     }
 
-    void VertexArray::setIndexBuffer(const std::shared_ptr<IndexBuffer>& indexBuffer) {
+    void VertexArray::setIndexBuffer(const Ref<IndexBuffer>& indexBuffer) {
         glBindVertexArray(m_ID);
         indexBuffer->bind();
         m_indexBuffer = indexBuffer;

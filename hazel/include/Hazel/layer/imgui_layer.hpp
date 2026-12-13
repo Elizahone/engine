@@ -15,8 +15,10 @@ public:
 
     virtual void onAttach() override;
     virtual void onDetach() override;
-    virtual void onUpdate() override;
-    void onImGuiRender();
+    virtual void onImGuiRender() override;
+
+    void begin();
+    void end();
 
 };
 
